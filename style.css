@@ -1,0 +1,154 @@
+/* Basic Reset and Body Styles */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: black; /* Black background for the iOS look */
+    font-family: 'Helvetica Neue', Arial, sans-serif; /* iOS-like font */
+    color: white;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* You may want to add margin/padding here if needed */
+}
+
+h2 {
+    color: white; /* Match the body text color */
+    font-size: 1.8em;
+    font-weight: 300;
+    margin-bottom: 20px; /* Space between the heading and the calculator */
+}
+
+/* Calculator Container */
+.calculator {
+    width: 320px; /* Standard iPhone calculator width */
+    border-radius: 0; /* No border radius on main container */
+    box-shadow: none; /* No shadow needed for this style */
+    overflow: hidden; 
+    background-color: black; 
+    margin-top: 0;/* Main background matches body */
+}
+
+/* Display Screen */
+.display {
+    background-color: black; /* Black display background */
+    color: #ffffff;
+    padding: 20px;
+    text-align: right;
+    font-size: 5.5em; /* Larger font size */
+    font-weight: 300; /* Light font weight for iOS look */
+    min-height: 100px; /* Taller display */
+    display: flex; /* Use flex to align text to bottom */
+    align-items: flex-end; /* Align to bottom */
+    justify-content: flex-end; /* Align to right */
+    white-space: nowrap; /* Prevent numbers from wrapping */
+    overflow-x: auto; /* Allows horizontal scrolling for long numbers */
+    -webkit-overflow-scrolling: touch; /* Smoother scrolling on touch devices */
+}
+
+/* Buttons Grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px; /* Gap between buttons */
+    padding: 10px; /* Padding around the grid */
+}
+
+/* All Buttons (base styles) */
+button {
+    width: 70px; /* Fixed width for circular buttons */
+    height: 70px; /* Fixed height for circular buttons */
+    border-radius: 50%; /* Make them perfectly circular */
+    border: none; /* No borders */
+    font-size: 2em; /* Large font for button text */
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.1s ease;
+    display: flex; /* Center content vertically */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+}
+
+/* Specific Button Colors */
+.number { /* 0-9 and . */
+    background-color: #333333; /* Dark gray for numbers */
+}
+.number:hover {
+    background-color: #555555;
+}
+
+.operator.orange { /* Orange operators */
+    background-color: #ff9500;
+}
+.operator.orange:hover {
+    background-color: #ffb04f;
+}
+
+.control.gray { /* AC, +/-, % */
+    background-color: #a6a6a6; /* Light gray for controls */
+    color: black; /* Black text for light gray buttons */
+}
+.control.gray:hover {
+    background-color: #bfbfbf;
+}
+
+/* Equal Sign */
+.equal-sign.orange {
+    background-color: #ff9500;
+}
+.equal-sign.orange:hover {
+    background-color: #ffb04f;
+}
+
+/* Zero Button - Spans two columns, special rounded shape */
+.zero {
+    width: auto; /* Allow width to be determined by grid-column-span */
+    border-radius: 35px; /* Half of button height for rounded ends */
+    grid-column: span 2; /* Span two columns */
+    justify-content: flex-start; /* Align 0 to the left within its span */
+    padding-left: 25px; /* Add padding to push 0 to the left */
+}
+
+/* Operator Active/Depressed State - **UPDATED** */
+.operator.is-depressed {
+    background-color: #ffffff; /* White background when depressed */
+    color: #ff9500; /* Orange text when depressed */
+    /* No shadow needed, just color change for this style */
+}
+
+/* Special state for AC button when active (cleared) or transitioning to C */
+.control.gray.is-depressed {
+    background-color: white;
+    color: #a6a6a6; /* Or black, depending on preference */
+}
+
+/* Media query for smaller screens if needed, but for a small fixed calculator not critical */
+@media (max-width: 360px) {
+    .calculator {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+    }
+    .buttons {
+        gap: 8px;
+        padding: 8px;
+    }
+    button {
+        width: 65px;
+        height: 65px;
+        font-size: 1.8em;
+    }
+    .zero {
+        border-radius: 32.5px;
+        padding-left: 20px;
+    }
+    .display {
+        font-size: 4.5em;
+        min-height: 80px;
+    }
+}

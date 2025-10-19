@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS-Style Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <h1>Calculator</h1>
+    
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+
+        <div class="buttons">
+            <button class="control gray" data-action="clear">AC</button>
+            <button class="control gray" data-action="negate">±</button>
+            <button class="control gray" data-action="percentage">%</button>
+            <button class="operator orange" data-action="divide">÷</button>
+            
+            <button class="number dark-gray">7</button>
+            <button class="number dark-gray">8</button>
+            <button class="number dark-gray">9</button>
+            <button class="operator orange" data-action="multiply">×</button>
+            
+            <button class="number dark-gray">4</button>
+            <button class="number dark-gray">5</button>
+            <button class="number dark-gray">6</button>
+            <button class="operator orange" data-action="subtract">−</button>
+
+            <button class="number dark-gray">1</button>
+            <button class="number dark-gray">2</button>
+            <button class="number dark-gray">3</button>
+            <button class="operator orange" data-action="add">+</button>
+
+            <button class="number dark-gray zero" data-action="zero">0</button>
+            <button class="number dark-gray" data-action="decimal">.</button>
+            <button class="equal-sign orange" data-action="calculate">=</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
